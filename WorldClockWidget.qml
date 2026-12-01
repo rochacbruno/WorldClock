@@ -3,6 +3,7 @@ import Quickshell
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "timezone-utils.js" as TimezoneUtils
 
 PluginComponent {
@@ -380,7 +381,7 @@ PluginComponent {
                     width: parent.width
                     spacing: Theme.spacingXS
 
-                    DankTextField {
+                    DTextField {
                         id: addTzInput
                         width: parent.width * 0.55 - Theme.spacingXS
                         font.pixelSize: Theme.fontSizeSmall
@@ -393,7 +394,7 @@ PluginComponent {
                         onTextEdited: addTzError.visible = false
                     }
 
-                    DankTextField {
+                    DTextField {
                         id: addTzLabelInput
                         width: parent.width * 0.25 - Theme.spacingXS
                         font.pixelSize: Theme.fontSizeSmall
@@ -404,7 +405,7 @@ PluginComponent {
                         onAccepted: addTzButton.doAdd()
                     }
 
-                    DankActionButton {
+                    DActionButton {
                         id: addTzButton
                         buttonSize: 28
                         iconName: "add"
@@ -514,7 +515,7 @@ PluginComponent {
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: Theme.spacingS
 
-                            DankActionButton {
+                            DActionButton {
                                 buttonSize: 24
                                 iconName: "arrow_upward"
                                 iconColor: Theme.surfaceVariantText
@@ -523,7 +524,7 @@ PluginComponent {
                                 onClicked: root.moveTimezone(index, index - 1)
                             }
 
-                            DankActionButton {
+                            DActionButton {
                                 buttonSize: 24
                                 iconName: "arrow_downward"
                                 iconColor: Theme.surfaceVariantText
@@ -532,7 +533,7 @@ PluginComponent {
                                 onClicked: root.moveTimezone(index, index + 1)
                             }
 
-                            DankActionButton {
+                            DActionButton {
                                 buttonSize: 28
                                 iconName: (modelData.showOnBar !== false) ? "visibility" : "visibility_off"
                                 iconColor: (modelData.showOnBar !== false) ? Theme.primary : Theme.outline
@@ -540,7 +541,7 @@ PluginComponent {
                                 onClicked: root.toggleShowOnBar(index)
                             }
 
-                            DankActionButton {
+                            DActionButton {
                                 buttonSize: 24
                                 iconName: "delete"
                                 iconColor: Theme.outline
